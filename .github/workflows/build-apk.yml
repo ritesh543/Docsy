@@ -22,8 +22,17 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle
+      - name: Set up Gradle 8.13
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+
+      - name: Check Docsy Web Assets
+        run: |
+          if [ ! -f web-build/Docsy.html ]; then
+            python3 scripts/bundle.py
+          fi
+          test -f web-build/Docsy.html
 
       - name: Build Debug APK
         working-directory: android
@@ -35,3 +44,4 @@ jobs:
           name: Docsy-Debug-APK
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+          retention-days: 30
