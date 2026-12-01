@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docsy · Administration</title>
+  <link rel="stylesheet" href="/admin/dashboard.css">
+  <script src="/admin/dashboard.js" defer></script>
+</head>
+<body>
+  <header><span class="mark" aria-hidden="true">D</span><strong>Docsy</strong><span class="sub">Administration</span><button id="sign-out" hidden>Sign out</button></header>
+  <main>
+    <section id="login" class="panel sign-in">
+      <h1>Administrator sign-in</h1>
+      <p>Use a Docsy administrator account.</p>
+      <form id="login-form">
+        <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+        <label>Password<input type="password" name="password" autocomplete="current-password" maxlength="128" required></label>
+        <button class="primary">Sign in</button>
+      </form>
+    </section>
+    <div id="overview" hidden>
+      <div class="page-head"><div><h1>Overview</h1><p>Manage accounts, plans and sponsored placements.</p></div><button id="reload">Refresh</button></div>
+      <div id="metrics" class="metrics"></div>
+      <div class="grid">
+        <section class="panel">
+          <h2>Accounts</h2>
+          <div class="table-wrap"><table><thead><tr><th>Email</th><th>Plan</th><th>Extra credits</th><th></th></tr></thead><tbody id="accounts"></tbody></table></div>
+          <form id="grant-form" hidden>
+            <h3 id="grant-title"></h3>
+            <input name="id" type="hidden">
+            <div class="form-grid"><label>Plan<select name="plan"></select></label>
+              <label>Additional credits<input type="number" name="credits" min="0" max="100000" value="0" required></label></div>
+            <div class="controls"><button class="primary">Apply grant</button><button type="button" data-close="grant-form">Close</button></div>
+          </form>
+        </section>
+        <section class="panel">
+          <h2>AI costs</h2>
+          <form id="cost-form"><div class="form-grid" id="costs"></div><button class="primary">Save AI costs</button></form>
+        </section>
+        <section class="panel">
+          <h2>Plans</h2>
+          <form id="plan-form"><label>Plan<select name="key"></select></label>
+            <div class="form-grid"><label>Monthly price<input name="monthly" required maxlength="40"></label><label>Yearly price<input name="yearly" required maxlength="40"></label>
+              <label>Monthly AI credits<input name="credits" type="number" min="0" max="100000" required></label>
+              <label>Batch entitlement<input name="file_limit" type="number" min="1" max="500" required></label>
+              <label>Cloud allowance (GB)<input name="storage_gb" type="number" min="0" max="5000" required></label></div>
+            <button class="primary">Save plan</button>
+          </form>
+        </section>
+        <section class="panel">
+          <div class="page-head"><h2>Sponsored campaigns</h2><button id="new-campaign">New campaign</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Headline</th><th>Placement</th><th>Status</th><th></th></tr></thead><tbody id="campaigns"></tbody></table></div>
+          <form id="sponsor-form" hidden><input name="id" type="hidden">
+            <div class="form-grid"><label>Brand<input name="brand" maxlength="60" required></label>
+              <label>Placement<select name="placement"><option value="home">Home</option><option value="tools">Tools</option><option value="result">Results</option></select></label>
+              <label class="wide">Headline<input name="headline" maxlength="100" required></label>
+              <label class="wide">Description<input name="description" maxlength="160"></label>
+              <label>Button label<input name="cta" maxlength="30" value="Learn more" required></label>
+              <label>Destination (HTTPS)<input name="url" type="url" maxlength="2000" required></label>
+              <label class="checkbox"><input name="enabled" type="checkbox"> Enabled</label></div>
+            <div class="controls"><button class="primary">Save campaign</button><button type="button" data-close="sponsor-form">Close</button></div>
+          </form>
+        </section>
+      </div>
+      <section class="panel audit">
+        <h2>Audit log</h2>
+        <div class="table-wrap"><table><thead><tr><th>Action</th><th>Details</th><th>Time</th></tr></thead><tbody id="audit"></tbody></table></div>
+      </section>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>

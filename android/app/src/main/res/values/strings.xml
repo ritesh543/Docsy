@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Docsy</string>
+    <style name="Theme.Docsy" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowBackground">#F7F9FC</item>
+        <item name="android:colorAccent">#2858DC</item>
+    </style>
+</resources>
